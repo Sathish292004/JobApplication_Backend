@@ -44,7 +44,7 @@ git clone https://github.com/Sathish292004/JobApplication_Backend.git
 cd JobApplication_Backend
 ```
 
-## ⚙️ Configuration
+## 🗄️ Configuration
 
 Configure your PostgreSQL database credentials in the `application.properties` file before running the application.
 
