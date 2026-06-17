@@ -1,39 +1,35 @@
-package sathish292004.springbootrest;
-
-
-
+package sathish292004.controller;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-import sathish292004.springbootrest.model.JobPost;
-import sathish292004.springbootrest.service.JobService;
-
+import org.springframework.web.bind.annotation.*;
+import sathish292004.model.JobPost;
+import sathish292004.service.JobService;
 
 @RestController
+@CrossOrigin
 public class JobRestController {
 
     @Autowired
     private JobService service;
 
 
-    @GetMapping(value = "jobPosts", produces = {"application/json"})
+    @GetMapping("jobPosts")
     public List<JobPost> getAllJobs() {
         return service.getAllJobs();
 
     }
 
-    @GetMapping("jobPost/{postId}")
+    @GetMapping("/jobPost/{postId}")
     public JobPost getJob(@PathVariable int postId) {
         return service.getJob(postId);
     }
 
-    @PostMapping(value = "jobPost" )
+    @GetMapping("jobPosts/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword) {
+        return service.search(keyword);
+    }
+
+    @PostMapping("jobPost")
     public JobPost addJob(@RequestBody JobPost jobPost) {
         service.addJob(jobPost);
         return service.getJob(jobPost.getPostId());
@@ -52,5 +48,9 @@ public class JobRestController {
         return "Deleted";
     }
 
-
+    @GetMapping("load")
+    public String loadData() {
+        service.load();
+        return "success";
+    }
 }
