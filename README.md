@@ -2,7 +2,7 @@
 
 A RESTful Job Portal backend built using Spring Boot. The application provides APIs for managing job postings, including creating, reading, updating, deleting, and searching jobs. Data is stored in PostgreSQL and exposed through REST endpoints.
 
-## 🚀 Features
+## ✨  Features
 
 * Get all job postings
 * Get job by ID
