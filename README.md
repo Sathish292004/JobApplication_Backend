@@ -44,10 +44,14 @@ git clone https://github.com/Sathish292004/JobApplication_Backend.git
 cd JobApplication_Backend
 ```
 
-Configure PostgreSQL in:
+## ⚙️ Configuration
+
+Configure your PostgreSQL database credentials in the `application.properties` file before running the application.
 
 ```properties
-application.properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/your_database
+spring.datasource.username=your_username
+spring.datasource.password=your_password
 ```
 
 Run:
